@@ -1,0 +1,103 @@
+@host = http://localhost:3000
+
+### Створити товар
+# @name first
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "Ноутбук Pro 16",
+  "price": 45000,
+  "warrantyMonths": 24,
+  "cpu": "M3 Max",
+  "ramGb": 36
+}
+
+### Створити другий товар
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "Смартфон X",
+  "price": 30000,
+  "warrantyMonths": 12,
+  "cpu": "A17",
+  "ramGb": 8
+}
+
+### Усі товари
+GET {{host}}/gadgets
+
+### Один товар
+GET {{host}}/gadgets/{{first.response.body.id}}
+
+### Оновити товар
+PATCH {{host}}/gadgets/{{first.response.body.id}}
+Content-Type: application/json
+
+{
+  "price": 42000
+}
+
+### Створити ще три товари для пагінації
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "Планшет Air",
+  "price": 20000,
+  "warrantyMonths": 12,
+  "cpu": "M2",
+  "ramGb": 8
+}
+
+###
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "Годинник Fit",
+  "price": 9000,
+  "warrantyMonths": 6,
+  "cpu": "S9",
+  "ramGb": 2
+}
+
+###
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "Ноутбук Lite",
+  "price": 25000,
+  "warrantyMonths": 12,
+  "cpu": "N100",
+  "ramGb": 8
+}
+
+### Пагінація, сторінка 1
+GET {{host}}/gadgets?page=1&limit=2
+
+### Пагінація, сторінка 2
+GET {{host}}/gadgets?page=2&limit=2
+
+### Пошук за назвою
+GET {{host}}/gadgets?search=ноутбук
+
+### М'яке видалення
+DELETE {{host}}/gadgets/{{first.response.body.id}}
+
+### Після видалення
+GET {{host}}/gadgets
+
+### Відновлення
+PATCH {{host}}/gadgets/{{first.response.body.id}}/restore
+
+### Помилка валідації
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "",
+  "price": -5
+}
